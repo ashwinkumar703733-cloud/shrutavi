@@ -8,10 +8,9 @@ class AppConstants {
   static const String appTagline = 'Feel Every Frequency';
   static const String fallbackAppVersion = '1.0.0';
 
-  /// Placeholder GitHub Raw URL for remote feature switch & APK auto-updater.
-  /// Replace this URL with your own GitHub repository's raw `config.json` link.
+  /// GitHub Raw URL for remote feature switch & APK auto-updater.
   static const String remoteConfigUrl =
-      'https://raw.githubusercontent.com/shrutivi-app/config/main/config.json';
+      'https://raw.githubusercontent.com/ashwinkumar703733-cloud/shrutavi/main/shrutivi_app/config.json';
 
   static const String fallbackApkUrl = 'https://shrutivi.netlify.app';
 
