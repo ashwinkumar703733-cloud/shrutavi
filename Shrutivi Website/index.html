@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shrutivi — Feel Every Frequency | Free Music, Podcasts & Live Radio</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
+        body { background-color: #0B0B13; color: #FFFFFF; line-height: 1.6; overflow-x: hidden; }
+        .container { max-width: 1100px; margin: auto; padding: 20px; }
+        
+        /* Header */
+        header { padding: 20px 0; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(139, 92, 246, 0.15); }
+        .logo { font-size: 26px; font-weight: 800; color: #FFFFFF; display: flex; align-items: center; gap: 12px; letter-spacing: 0.5px; }
+        .logo-icon { background: linear-gradient(135deg, #8B5CF6, #C084FC); color: #fff; padding: 4px 12px; border-radius: 12px; font-size: 22px; box-shadow: 0 0 15px rgba(139, 92, 246, 0.5); }
+        .badge { background: rgba(139, 92, 246, 0.15); border: 1px solid #8B5CF6; color: #C084FC; padding: 6px 14px; border-radius: 20px; font-size: 13px; font-weight: 600; }
+
+        /* Hero Section */
+        .hero { text-align: center; padding: 70px 20px 50px; background: radial-gradient(circle at top, rgba(139, 92, 246, 0.25), transparent 65%); border-radius: 30px; margin-top: 20px; }
+        h1 { font-size: 46px; font-weight: 800; margin-bottom: 16px; background: linear-gradient(to right, #FFFFFF, #C084FC); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        p.subtitle { color: #9CA3AF; font-size: 18px; max-width: 650px; margin: 0 auto 35px; }
+        
+        /* Download Button */
+        .btn-group { display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; }
+        .download-btn { display: inline-flex; align-items: center; gap: 10px; background: linear-gradient(135deg, #8B5CF6, #6D28D9); color: white; padding: 16px 38px; font-size: 18px; font-weight: bold; text-decoration: none; border-radius: 50px; box-shadow: 0 10px 30px rgba(139, 92, 246, 0.45); transition: 0.3s; }
+        .download-btn:hover { transform: translateY(-3px); box-shadow: 0 15px 35px rgba(139, 92, 246, 0.65); }
+        .whatsapp-btn { display: inline-flex; align-items: center; gap: 10px; background: rgba(16, 185, 129, 0.16); border: 1px solid rgba(16, 185, 129, 0.55); color: #34D399; padding: 16px 28px; font-size: 16px; font-weight: 700; text-decoration: none; border-radius: 50px; backdrop-filter: blur(10px); transition: 0.3s; cursor: pointer; }
+        .whatsapp-btn:hover { transform: translateY(-3px); background: rgba(16, 185, 129, 0.28); box-shadow: 0 10px 25px rgba(16, 185, 129, 0.25); }
+        .meta-info { margin-top: 15px; font-size: 13px; color: #9CA3AF; }
+
+        /* App Preview / Screenshots Section */
+        .preview-section { margin: 60px 0; text-align: center; }
+        .section-title { font-size: 28px; margin-bottom: 10px; color: #FFFFFF; }
+        .section-desc { color: #9CA3AF; margin-bottom: 35px; font-size: 15px; }
+        .screenshots-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 25px; }
+        .phone-frame { background: #181826; border: 2px solid rgba(139, 92, 246, 0.3); border-radius: 28px; padding: 12px; box-shadow: 0 15px 35px rgba(0,0,0,0.5); transition: 0.3s; }
+        .phone-frame:hover { transform: translateY(-5px); border-color: #C084FC; }
+        .phone-frame img { width: 100%; height: 420px; object-fit: cover; border-radius: 20px; display: block; background: #0B0B13; }
+        .screen-label { margin-top: 12px; font-size: 14px; font-weight: 600; color: #C084FC; }
+
+        /* Features Grid */
+        .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin: 60px 0; }
+        .card { background: rgba(24, 24, 38, 0.75); backdrop-filter: blur(10px); border: 1px solid rgba(139, 92, 246, 0.2); padding: 28px; border-radius: 22px; text-align: left; }
+        .card h3 { color: #C084FC; margin-bottom: 10px; font-size: 19px; }
+        .card p { color: #9CA3AF; font-size: 14px; }
+
+        /* Installation Guide */
+        .install-guide { background: #181826; padding: 30px; border-radius: 24px; text-align: left; margin-bottom: 50px; border-left: 5px solid #8B5CF6; }
+        .install-guide h3 { margin-bottom: 15px; color: #FFFFFF; font-size: 20px; }
+        .install-guide ol { margin-left: 20px; color: #9CA3AF; font-size: 15px; line-height: 1.9; }
+
+        /* Footer & Legal */
+        footer { padding: 35px 0; border-top: 1px solid #181826; text-align: center; color: #9CA3AF; font-size: 13px; }
+        .legal-links { margin-bottom: 15px; }
+        .legal-links a { color: #C084FC; text-decoration: none; margin: 0 12px; cursor: pointer; }
+        
+        /* Modal for Privacy/DMCA */
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); justify-content: center; align-items: center; z-index: 1000; padding: 20px; }
+        .modal-content { background: #181826; border: 1px solid #8B5CF6; padding: 30px; border-radius: 20px; max-width: 600px; text-align: left; position: relative; }
+        .close-btn { position: absolute; top: 15px; right: 20px; font-size: 24px; cursor: pointer; color: #9CA3AF; }
+        @media (max-width: 600px) { h1 { font-size: 32px; } }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo"><span class="logo-icon">श्रु</span> Shrutivi</div>
+            <div class="badge">v1.0 Free Edition</div>
+        </header>
+
+        <section class="hero">
+            <h1>Feel Every Frequency.</h1>
+            <p class="subtitle">संगीत, लाइव FM रेडियो, हिंदी पॉडकास्ट और सुकून भरे Lo-Fi बीट्स का नया अनुभव। आधुनिक ग्लास डिज़ाइन और 100% मुफ्त स्ट्रीमिंग।</p>
+            <div class="btn-group">
+                <!-- APK बनने के बाद नीचे # की जगह GitHub लिंक डालें -->
+                <a href="#coming-soon" onclick="alert('Shrutivi v1.0 APK जल्द ही यहाँ उपलब्ध होगा!')" class="download-btn">⬇ Download Shrutivi APK (Coming Soon)</a>
+                <a href="#" onclick="shareOnWhatsApp(event)" class="whatsapp-btn">💬 Share on WhatsApp</a>
+            </div>
+            <div class="meta-info">Android 8.0+ | Lightweight (~18 MB) | Ad-Supported Free App</div>
+        </section>
+
+        <!-- Screenshots Section -->
+        <section class="preview-section">
+            <h2 class="section-title">App Interface Preview</h2>
+            <p class="section-desc">आधुनिक डार्क-पर्पल और ग्लासमॉर्फिज़्म डिज़ाइन की एक झलक</p>
+            <div class="screenshots-grid">
+                <div class="phone-frame">
+                    <img src="screen1.png" alt="Shrutivi Home Screen">
+                    <div class="screen-label">Modern Glass Home</div>
+                </div>
+                <div class="phone-frame">
+                    <img src="screen2.png" alt="Now Playing Screen">
+                    <div class="screen-label">Immersive Player</div>
+                </div>
+                <div class="phone-frame">
+                    <img src="screen3.png" alt="Explore Categories">
+                    <div class="screen-label">Explore & Live FM</div>
+                </div>
+                <div class="phone-frame">
+                    <img src="screen4.png" alt="Your Library">
+                    <div class="screen-label">Smart Library</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features -->
+        <section class="features">
+            <div class="card">
+                <h3>🎵 Music & Chill Lo-Fi</h3>
+                <p>पढ़ाई, सफर और सुकून भरे पलों के लिए बेहतरीन संगीत और लो-फाई बीट्स बिना किसी रुकावट के।</p>
+            </div>
+            <div class="card">
+                <h3>🎙️ Top Hindi Podcasts</h3>
+                <p>मोटिवेशन, कहानियाँ, टेक और ज्ञान से भरे हजारों पॉडकास्ट एक ही जगह पर सुनें।</p>
+            </div>
+            <div class="card">
+                <h3>📻 Live FM Radio</h3>
+                <p>भारत और दुनिया भर के लाइव रेडियो स्टेशनों का आनंद लें—फोन की स्क्रीन बंद होने पर भी।</p>
+            </div>
+            <div class="card">
+                <h3>🌙 Sleep Timer & Lyrics</h3>
+                <p>रात में सोते समय संगीत अपने आप बंद करने के लिए स्लीप टाइमर और लाइव सिंक्ड लिरिक्स।</p>
+            </div>
+        </section>
+
+        <!-- Install Guide -->
+        <section class="install-guide">
+            <h3>📲 Shrutivi APK इंस्टॉल कैसे करें?</h3>
+            <ol>
+                <li>ऊपर दिए गए <b>Download Shrutivi APK</b> बटन पर क्लिक करके फाइल डाउनलोड करें।</li>
+                <li>डाउनलोड पूरा होने पर फाइल पर टैप करें। यदि फोन में सुरक्षा चेतावनी दिखे, तो <b>Settings → Allow from this source</b> को ऑन करें।</li>
+                <li><b>Install</b> पर क्लिक करें और अपने पसंदीदा संगीत व पॉडकास्ट का आनंद लें!</li>
+            </ol>
+        </section>
+
+        <footer>
+            <div class="legal-links">
+                <a onclick="openModal('privacy')">Privacy Policy</a>
+                <a onclick="openModal('dmca')">DMCA & Copyright</a>
+                <a href="mailto:support@shrutivi.netlify.app">Contact Us</a>
+            </div>
+            <p>© 2026 Shrutivi Audio. All Rights Reserved.</p>
+            <p style="margin-top: 6px; font-size: 12px;">Disclaimer: Shrutivi is an audio discovery and streaming aggregator that indexes publicly available streams and does not host copyrighted media files on its own servers.</p>
+        </footer>
+    </div>
+
+    <!-- Legal Modal -->
+    <div id="legalModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <h3 id="modalTitle" style="color: #C084FC; margin-bottom: 12px;"></h3>
+            <p id="modalText" style="color: #9CA3AF; font-size: 14px; line-height: 1.7;"></p>
+        </div>
+    </div>
+
+    <script>
+        function shareOnWhatsApp(event) {
+            if (event) event.preventDefault();
+            const siteUrl = window.location.href.startsWith('http') ? window.location.href : 'https://shrutivi.netlify.app';
+            const message =
+                '🎧 *Shrutivi — Feel Every Frequency*\n\n' +
+                'संगीत, टॉप हिंदी पॉडकास्ट, Lo-Fi बीट्स और लाइव भारतीय FM रेडियो — 100% मुफ्त, बिना किसी सब्सक्रिप्शन के!\n\n' +
+                '📲 अभी डाउनलोड करें:\n' + siteUrl;
+            const waUrl = 'https://wa.me/?text=' + encodeURIComponent(message);
+            window.open(waUrl, '_blank', 'noopener,noreferrer');
+        }
+
+        function openModal(type) {
+            const modal = document.getElementById('legalModal');
+            const title = document.getElementById('modalTitle');
+            const text = document.getElementById('modalText');
+            if (type === 'privacy') {
+                title.innerText = 'Privacy Policy — Shrutivi';
+                text.innerText = 'Shrutivi stores your favorites, playlists, and listening history locally on your device. We do not force logins or collect personal accounts.';
+            } else {
+                title.innerText = 'DMCA & Copyright — Shrutivi';
+                text.innerText = 'Shrutivi indexes publicly available radio broadcasts, RSS podcast feeds, and open audio streams without hosting copyrighted audio files on its own servers. Contact support@shrutivi.netlify.app for takedown requests.';
+            }
+            modal.style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('legalModal').style.display = 'none';
+        }
+
+        window.onclick = function(event) {
+            const modal = document.getElementById('legalModal');
+            if (event.target === modal) closeModal();
+        };
+    </script>
+</body>
+</html>

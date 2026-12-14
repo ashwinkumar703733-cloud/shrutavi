@@ -1,0 +1,13 @@
+# Flutter/Dart/Android build artifacts
+shrutivi_app/.dart_tool/
+shrutivi_app/.flutter-plugins
+shrutivi_app/.flutter-plugins-dependencies
+shrutivi_app/.pub-cache/
+shrutivi_app/.pub/
+shrutivi_app/build/
+shrutivi_app/android/.gradle/
+shrutivi_app/android/local.properties
+*.iml
+.idea/
+.vscode/
+.DS_Store

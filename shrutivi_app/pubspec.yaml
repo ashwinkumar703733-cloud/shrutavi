@@ -1,0 +1,37 @@
+name: shrutivi
+description: "Shrutivi — Feel Every Frequency. Free music, podcasts, Lo-Fi, and live FM radio streaming app."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.4.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+  google_fonts: ^6.2.1
+  http: ^1.2.2
+  xml: ^6.5.0
+  just_audio: ^0.9.40
+  audio_service: ^0.18.15
+  audio_session: ^0.1.21
+  youtube_explode_dart: ^2.3.6
+  hive: ^2.2.3
+  hive_flutter: ^1.1.0
+  shared_preferences: ^2.3.2
+  provider: ^6.1.2
+  cached_network_image: ^3.4.1
+  url_launcher: ^6.3.1
+  package_info_plus: ^8.1.0
+  path_provider: ^2.1.4
+  share_plus: ^10.1.0
+  file_picker: ^8.1.4
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true
